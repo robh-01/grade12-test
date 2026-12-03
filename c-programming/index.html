@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C Programming | Class 12</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #17283a;
+      background: #f2f6fb;
+      --muted: #475d73;
+      --accent: #174cb4;
+      --border: #cbd8e7;
+      --panel: #fff;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; line-height: 1.5; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a, button, summary { touch-action: manipulation; }
+    :focus-visible { outline: 3px solid #2471e5; outline-offset: 3px; }
+    .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+    .topbar { background: var(--panel); border-bottom: 1px solid var(--border); }
+    .topbar .wrap {
+      min-height: 3.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand { color: inherit; font-weight: 750; text-decoration: none; }
+    main { padding-block: clamp(1.3rem, 4vw, 3rem); }
+    .eyebrow { margin: 0 0 .35rem; color: var(--accent); font-weight: 700; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; }
+    h2 { margin: 0 0 .8rem; font-size: 1.25rem; }
+    .lead { color: var(--muted); font-size: clamp(1rem, 2.3vw, 1.25rem); margin: .7rem 0 1.3rem; }
+    .programs {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem;
+    }
+    .programs a {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      height: 100%;
+      padding: .85rem 1rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: .6rem;
+      color: inherit;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .programs a:hover { border-color: var(--accent); color: var(--accent); }
+    .number { font-variant-numeric: tabular-nums; color: var(--accent); }
+    .code-panel { overflow: hidden; border-radius: .7rem; background: #14253a; color: #f3f7ff; }
+    .code-bar, .lesson-nav { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+    .code-bar { background: #203751; padding: .45rem .9rem; font-weight: 700; }
+    button, .lesson-nav a {
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      border-radius: .35rem;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      background: var(--panel);
+      text-decoration: none;
+      padding: .4rem .8rem;
+    }
+    button:hover, .lesson-nav a:hover { background: #e6efff; }
+    pre { margin: 0; overflow: auto; tab-size: 4; }
+    code, pre { font-family: ui-monospace, Consolas, monospace; }
+    .source { padding: .9rem clamp(.85rem, 3vw, 1.5rem); font-size: clamp(.9rem, 2vw, 1.17rem); line-height: 1.5; }
+    .copy-status { margin-left: auto; font-size: .9rem; font-weight: 400; }
+    .notes { margin-top: 1.2rem; }
+    .notes dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+    .notes dl div, details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: .55rem;
+      padding: .7rem .85rem;
+    }
+    dt { font-weight: 750; }
+    dt code { color: var(--accent); }
+    dd { margin: .2rem 0 0; color: var(--muted); }
+    .practice { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .85rem; }
+    .practice details { flex: 1 1 15rem; min-width: 0; }
+    summary { cursor: pointer; font-weight: 650; }
+    details pre, details p { margin: .55rem 0 0; }
+    .lesson-nav { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--border); }
+    .lesson-nav #next { margin-left: auto; }
+    .key-hint { color: var(--muted); font-size: .875rem; }
+    @media (max-width: 640px) {
+      .programs, .notes dl { grid-template-columns: 1fr; }
+      .key-hint { display: none; }
+      .copy-status:empty { display: none; }
+    }
+  </style>
+  <script defer src="programs.js"></script>
+  <script defer src="lessons.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#programs">Class 12 · C Programming</a>
+      <a href="../index.html">Database test</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="overview">
+      <h1 tabindex="-1">Your first 10 C programs</h1>
+      <p class="lead">From printing a message to reading input, doing calculations, and working with characters.</p>
+      <ol id="program-list" class="programs"></ol>
+      <noscript>Enable JavaScript to open the program pages and copy their code.</noscript>
+    </section>
+
+    <article id="lesson" hidden aria-labelledby="lesson-title">
+      <p class="eyebrow" id="lesson-position"></p>
+      <h1 id="lesson-title" tabindex="-1"></h1>
+      <p class="lead" id="problem"></p>
+
+      <section class="code-panel" aria-label="Complete C program">
+        <div class="code-bar">
+          <span>C program</span>
+          <span class="copy-status" id="copy-status" role="status"></span>
+          <button type="button" id="copy">Copy code</button>
+        </div>
+        <pre class="source" tabindex="0" aria-label="Program source"><code id="source"></code></pre>
+      </section>
+
+      <section class="notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">New in this program</h2>
+        <dl id="notes"></dl>
+      </section>
+
+      <div class="practice">
+        <details><summary>Sample run</summary><pre id="sample"></pre></details>
+        <details><summary>Try a change</summary><p id="change"></p></details>
+        <details><summary>Practice</summary><p id="practice"></p></details>
+      </div>
+
+      <nav class="lesson-nav" aria-label="Program navigation">
+        <a id="previous">← Previous</a>
+        <a href="#programs">All programs</a>
+        <span class="key-hint">Use ← and → to move between programs</span>
+        <a id="next">Next →</a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>

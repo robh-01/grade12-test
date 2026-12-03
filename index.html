@@ -65,6 +65,8 @@
     }
     button:hover { background: #222; color: #fff; }
     footer { text-align: center; margin-top: 28px; font-weight: bold; }
+    .teaching-link { max-width: 760px; margin: 16px auto 0; text-align: center; }
+    .teaching-link a { color: #24517f; text-underline-offset: 3px; }
 
     @media (max-width: 520px) {
       .paper { padding: 20px 16px; }
@@ -73,7 +75,7 @@
     @media print {
       body { background: #fff; padding: 0; }
       .paper { border: none; padding: 0; max-width: none; }
-      .timer-bar { display: none; }
+      .timer-bar, .teaching-link { display: none; }
     }
   </style>
 </head>
@@ -131,6 +133,10 @@
 
     <footer>&mdash; Best of Luck &mdash;</footer>
   </main>
+
+  <nav class="teaching-link" aria-label="Teaching resources">
+    <a href="c-programming/index.html">Class 12 C programming lessons</a>
+  </nav>
 
   <script>
     (function () {
