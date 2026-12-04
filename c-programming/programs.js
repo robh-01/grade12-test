@@ -88,12 +88,13 @@ int main(void)
   },
   {
     title: "Add two numbers from input",
-    problem: "Let the person running the program choose the two numbers.",
+    problem: "Enter two integers separated by a space, then display their sum.",
     notes: [
       ["scanf()", "Reads input. Each %d reads one integer."],
       ["&a and &b", "Tell scanf where to store the two numbers."],
-      ["Input check", "The program stops if scanf reads fewer than two numbers."]
+      ["sum = a + b", "Adds the two values and stores the result in sum."]
     ],
+    inputCheck: { call: 'scanf("%d %d", &a, &b)', expected: 2 },
     sample: "Enter two numbers: 7 8\nSum = 15",
     change: "Try a positive number and a negative number.",
     practice: "Read two integers and display their product.",
@@ -104,10 +105,7 @@ int main(void)
     int a, b, sum;
 
     printf("Enter two numbers: ");
-    if (scanf("%d %d", &a, &b) != 2)
-    {
-        return 1;
-    }
+    scanf("%d %d", &a, &b);
 
     sum = a + b;
 
@@ -118,12 +116,13 @@ int main(void)
   },
   {
     title: "Find the area of a circle",
-    problem: "Read the radius and calculate the area using πr².",
+    problem: "Enter a radius, such as 5 or 2.5, and calculate the area using πr².",
     notes: [
       ["float", "Holds a number that can have a fractional part."],
       ["const", "Keeps the value of pi fixed."],
       ["%f and %.2f", "Read a float with scanf and print the result to two decimal places with printf."]
     ],
+    inputCheck: { call: 'scanf("%f", &radius)', expected: 1 },
     sample: "Enter radius: 5\nArea = 78.54",
     change: "Print the result to three decimal places.",
     practice: "Read a radius and find the circumference using 2 × π × radius.",
@@ -135,10 +134,7 @@ int main(void)
     float radius, area;
 
     printf("Enter radius: ");
-    if (scanf("%f", &radius) != 1)
-    {
-        return 1;
-    }
+    scanf("%f", &radius);
 
     area = pi * radius * radius;
 

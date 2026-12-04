@@ -91,7 +91,9 @@
     .practice { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .85rem; }
     .practice details { flex: 1 1 15rem; min-width: 0; }
     summary { cursor: pointer; font-weight: 650; }
-    details pre, details p { margin: .55rem 0 0; }
+    .practice pre, details p { margin: .55rem 0 0; }
+    .checked-version { margin-top: .85rem; }
+    .checked-version .code-panel { margin-top: .65rem; }
     .lesson-nav { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--border); }
     .lesson-nav #next { margin-left: auto; }
     .key-hint { color: var(--muted); font-size: .875rem; }
@@ -144,6 +146,19 @@
         <details><summary>Try a change</summary><p id="change"></p></details>
         <details><summary>Practice</summary><p id="practice"></p></details>
       </div>
+
+      <details id="checked-version" class="checked-version" hidden>
+        <summary>Version with input checking</summary>
+        <p id="checked-note"></p>
+        <section class="code-panel" aria-label="C program with input checking">
+          <div class="code-bar">
+            <span>C program with input checking</span>
+            <span class="copy-status" id="checked-copy-status" role="status"></span>
+            <button type="button" id="checked-copy" aria-label="Copy code with input checking">Copy code</button>
+          </div>
+          <pre class="source" tabindex="0" aria-label="Program source with input checking"><code id="checked-source"></code></pre>
+        </section>
+      </details>
 
       <nav class="lesson-nav" aria-label="Program navigation">
         <a id="previous">← Previous</a>
