@@ -115,6 +115,48 @@ int main(void)
 }`
   },
   {
+    title: "Declare a constant with const",
+    problem: "Store and display the number of days in a week as a fixed value.",
+    notes: [
+      ["const int", "Declares an integer whose value cannot be reassigned."],
+      ["= 7", "Sets the value when the constant is declared."]
+    ],
+    sample: "Days in a week: 7",
+    change: "Add daysPerWeek = 8; below the declaration, compile, then remove the line.",
+    practice: "Use const int to store and display the number of months in a year.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    const int daysPerWeek = 7;
+
+    printf("Days in a week: %d\n", daysPerWeek);
+
+    return 0;
+}`
+  },
+  {
+    title: "Store and display a float",
+    problem: "Store a height in metres and display it with two decimal places.",
+    notes: [
+      ["float", "Declares a variable that can hold a number with a fractional part."],
+      ["%.2f", "Prints a floating-point value with two digits after the decimal point."]
+    ],
+    sample: "Height: 1.75 m",
+    change: "Change the starting value to 1.5. Predict how it will be displayed.",
+    practice: "Store a temperature in a float and display it with one decimal place.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    float height = 1.75;
+
+    printf("Height: %.2f m\n", height);
+
+    return 0;
+}`
+  },
+  {
     title: "Find the area of a circle",
     problem: "Enter a radius, such as 5 or 2.5, and calculate the area using πr².",
     notes: [
@@ -130,7 +172,7 @@ int main(void)
 
 int main(void)
 {
-    const float pi = 3.14159f;
+    const float pi = 3.14159;
     float radius, area;
 
     printf("Enter radius: ");
@@ -148,18 +190,18 @@ int main(void)
     problem: "Read marks for three subjects and calculate their total and average.",
     notes: [
       ["Total", "Add the three integer marks and store the result."],
-      ["3.0", "Uses floating-point division so the average can keep its fractional part."],
+      ["(float)total", "Converts the total to a float for the division so the average can keep its fractional part."],
       ["%.2f", "Displays the average to two decimal places."]
     ],
     sample: "Enter three marks: 70 80 91\nTotal = 241\nAverage = 80.33",
-    change: "Replace 3.0 with 3. Predict what happens to the average.",
+    change: "Remove (float) from the calculation. Predict what happens to the average.",
     practice: "Calculate the total and average for four subjects.",
     code: String.raw`#include <stdio.h>
 
 int main(void)
 {
     int first, second, third, total;
-    double average;
+    float average;
 
     printf("Enter three marks: ");
     if (scanf("%d %d %d", &first, &second, &third) != 3)
@@ -168,7 +210,7 @@ int main(void)
     }
 
     total = first + second + third;
-    average = total / 3.0;
+    average = (float)total / 3;
 
     printf("Total = %d\n", total);
     printf("Average = %.2f\n", average);
@@ -250,7 +292,7 @@ int main(void)
     char letter = 'A';
 
     printf("Character = %c\n", letter);
-    printf("Code = %d\n", (int)letter);
+    printf("Code = %d\n", letter);
 
     return 0;
 }`
