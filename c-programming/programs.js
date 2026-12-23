@@ -296,5 +296,400 @@ int main(void)
 
     return 0;
 }`
+  },
+  {
+    title: "Voting age",
+    problem: "Print a message if the age entered is 18 or above.",
+    notes: [
+      ["if", "Runs the statements inside the braces when the condition is true."],
+      [">=", "Means greater than or equal to. An age of 18 passes the test."],
+      ["False condition", "At age 15, the program skips the message and ends."]
+    ],
+    sample: "Enter your age: 18\nYou can vote.",
+    change: "Try 15, 18 and 20. When does the message appear?",
+    practice: "Print “Discount available” for customers aged 60 or above.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    int age;
+
+    printf("Enter your age: ");
+    scanf("%d", &age);
+
+    if (age >= 18)
+    {
+        printf("You can vote.\n");
+    }
+
+    return 0;
+}`
+  },
+  {
+    title: "Pass or fail",
+    problem: "Use 40 as the passing mark for this exercise. Print Pass or Fail.",
+    notes: [
+      ["if", "Checks whether the mark reaches 40."],
+      ["else", "Runs when the condition is false."],
+      ["Boundary", "39 gives Fail. Exactly 40 gives Pass."]
+    ],
+    sample: "Enter marks: 39\nFail",
+    change: "Change the passing mark to 50 and test 49 and 50.",
+    practice: "Extend the voting program to print a message for people under 18.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    int marks;
+
+    printf("Enter marks: ");
+    scanf("%d", &marks);
+
+    if (marks >= 40)
+    {
+        printf("Pass\n");
+    }
+    else
+    {
+        printf("Fail\n");
+    }
+
+    return 0;
+}`
+  },
+  {
+    title: "Odd or even",
+    problem: "Read an integer and decide whether it is odd or even.",
+    notes: [
+      ["number % 2", "Finds the remainder after division by 2."],
+      ["==", "Compares two values for equality. A single = assigns a value."],
+      ["Remainder of 0", "Every even number, including zero, divides evenly by 2."]
+    ],
+    sample: "Enter an integer: 17\nOdd",
+    change: "Test 0, 8 and -3. Predict the remainder each time.",
+    practice: "Check whether an integer is divisible by 5.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    int number;
+
+    printf("Enter an integer: ");
+    scanf("%d", &number);
+
+    if (number % 2 == 0)
+    {
+        printf("Even\n");
+    }
+    else
+    {
+        printf("Odd\n");
+    }
+
+    return 0;
+}`
+  },
+  {
+    title: "Positive, negative or zero",
+    problem: "Classify an integer by comparing it with zero.",
+    notes: [
+      ["else if", "Checks another condition when the first one fails."],
+      ["< and >", "Compare values using less than and greater than."],
+      ["else", "Zero is the only value left after both tests fail."]
+    ],
+    sample: "Enter an integer: -4\nNegative",
+    change: "Try zero. Which branch prints the answer?",
+    practice: "Compare a number with 100 and print Below, Equal or Above.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    int number;
+
+    printf("Enter an integer: ");
+    scanf("%d", &number);
+
+    if (number > 0)
+    {
+        printf("Positive\n");
+    }
+    else if (number < 0)
+    {
+        printf("Negative\n");
+    }
+    else
+    {
+        printf("Zero\n");
+    }
+
+    return 0;
+}`
+  },
+  {
+    title: "Greater of two numbers",
+    problem: "Compare two integers and report a tie if they are equal.",
+    notes: [
+      ["a > b", "Checks whether the first number is greater."],
+      ["b > a", "Checks whether the second number is greater."],
+      ["Tie", "If neither number is greater, the values are equal."]
+    ],
+    sample: "Enter two numbers: 7 12\nGreater = 12",
+    change: "Try 9 and 9. Which message appears?",
+    practice: "Read two marks and display the lower mark, or report a tie.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    int a, b;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    if (a > b)
+    {
+        printf("Greater = %d\n", a);
+    }
+    else if (b > a)
+    {
+        printf("Greater = %d\n", b);
+    }
+    else
+    {
+        printf("Both numbers are equal.\n");
+    }
+
+    return 0;
+}`
+  },
+  {
+    title: "Greatest of three numbers",
+    problem: "Read three integers and display the greatest value.",
+    notes: [
+      ["&&", "Means logical AND. Both comparisons must be true."],
+      ["a >= b && a >= c", "Checks that a is at least as large as each of the other values."],
+      ["Ties", "Using >= lets two numbers share the greatest value."]
+    ],
+    sample: "Enter three numbers: 9 9 4\nGreatest = 9",
+    change: "Move the largest number to each position and try again.",
+    practice: "Find the smallest of three numbers.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    int a, b, c;
+
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    if (a >= b && a >= c)
+    {
+        printf("Greatest = %d\n", a);
+    }
+    else if (b >= c)
+    {
+        printf("Greatest = %d\n", b);
+    }
+    else
+    {
+        printf("Greatest = %d\n", c);
+    }
+
+    return 0;
+}`
+  },
+  {
+    title: "Scholarship eligibility",
+    problem: "For this exercise, a scholarship requires at least 80 marks and 90% attendance.",
+    notes: [
+      ["Nested if", "An if statement can sit inside another if statement."],
+      ["Outer test", "The program checks marks first."],
+      ["Inner test", "Only students with at least 80 marks reach the attendance check."]
+    ],
+    sample: "Enter marks and attendance percentage: 85 88\nAttendance too low.",
+    change: "Keep the marks at 85 and increase attendance to 90.",
+    practice: "Check whether a student aged at least 16 has a permission slip before admitting them to a trip.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    int marks, attendance;
+
+    printf("Enter marks and attendance percentage: ");
+    scanf("%d %d", &marks, &attendance);
+
+    if (marks >= 80)
+    {
+        if (attendance >= 90)
+        {
+            printf("Eligible for scholarship.\n");
+        }
+        else
+        {
+            printf("Attendance too low.\n");
+        }
+    }
+    else
+    {
+        printf("Marks too low.\n");
+    }
+
+    return 0;
+}`
+  },
+  {
+    title: "Grade calculator",
+    problem: "Assign a grade using this practice scale. A starts at 80, B at 60, C at 40 and F is below 40.",
+    notes: [
+      ["else if ladder", "Checks conditions in order and runs the first matching branch."],
+      ["Highest first", "A mark of 85 also passes the tests for 60 and 40. The first match gives A."],
+      ["||", "Logical OR catches either invalid case, below 0 or above 100."]
+    ],
+    sample: "Enter marks: 72\nGrade B",
+    change: "Test 39, 40, 59, 60, 79 and 80. Where does each grade begin?",
+    practice: "Add an A+ grade for marks of 90 or more.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    int marks;
+
+    printf("Enter marks: ");
+    scanf("%d", &marks);
+
+    if (marks < 0 || marks > 100)
+    {
+        printf("Invalid marks\n");
+    }
+    else if (marks >= 80)
+    {
+        printf("Grade A\n");
+    }
+    else if (marks >= 60)
+    {
+        printf("Grade B\n");
+    }
+    else if (marks >= 40)
+    {
+        printf("Grade C\n");
+    }
+    else
+    {
+        printf("Grade F\n");
+    }
+
+    return 0;
+}`
+  },
+  {
+    title: "Leap year",
+    problem: "Check whether a positive year is a leap year in the Gregorian calendar.",
+    notes: [
+      ["||", "Logical OR is true when at least one side is true."],
+      ["!", "Logical NOT reverses a condition. Here it excludes years divisible by 100 from the four-year rule."],
+      ["Century years", "1900 fails the 400 test. The year 2000 passes it."]
+    ],
+    sample: "Enter a year: 2000\nLeap year",
+    change: "Predict the results for 1900, 2023, 2024 and 2100.",
+    practice: "Check whether a number is divisible by 3 or 5 but not by 10.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    int year;
+
+    printf("Enter a year: ");
+    scanf("%d", &year);
+
+    if (year % 400 == 0 || (year % 4 == 0 && !(year % 100 == 0)))
+    {
+        printf("Leap year\n");
+    }
+    else
+    {
+        printf("Not a leap year\n");
+    }
+
+    return 0;
+}`
+  },
+  {
+    title: "Menu-driven calculator",
+    problem: "Choose an operation from the menu and calculate the result for two numbers.",
+    notes: [
+      ["switch and case", "The value of choice selects the matching case."],
+      ["break", "Leaves the switch after the selected operation."],
+      ["default", "Handles any choice outside the menu."]
+    ],
+    sample: "1. Add\n2. Subtract\n3. Multiply\n4. Divide\nChoose an operation: 4\nEnter two numbers: 7 2\nResult = 3.50",
+    change: "Choose 4 and enter 7 and 0. Which message appears?",
+    practice: "Build a menu that calculates the area or perimeter of a rectangle.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    int choice;
+    float a, b;
+
+    printf("1. Add\n2. Subtract\n3. Multiply\n4. Divide\n");
+    printf("Choose an operation: ");
+    scanf("%d", &choice);
+
+    printf("Enter two numbers: ");
+    scanf("%f %f", &a, &b);
+
+    switch (choice)
+    {
+        case 1:
+            printf("Result = %.2f\n", a + b);
+            break;
+        case 2:
+            printf("Result = %.2f\n", a - b);
+            break;
+        case 3:
+            printf("Result = %.2f\n", a * b);
+            break;
+        case 4:
+            if (b == 0)
+            {
+                printf("Cannot divide by zero.\n");
+            }
+            else
+            {
+                printf("Result = %.2f\n", a / b);
+            }
+            break;
+        default:
+            printf("Invalid choice\n");
+    }
+
+    return 0;
+}`
+  },
+  {
+    title: "Maximum using the ternary operator",
+    problem: "Use a single expression to choose the larger of two integers.",
+    notes: [
+      ["? :", "The conditional operator chooses one of two values."],
+      ["a > b ? a : b", "If a is greater, choose a. Otherwise choose b."],
+      ["maximum", "Stores the chosen value. Equal inputs give the same maximum."]
+    ],
+    sample: "Enter two numbers: 15 8\nMaximum = 15",
+    change: "Replace > with < and rename the result minimum.",
+    practice: "Use the ternary operator to print Even or Odd for an integer.",
+    code: String.raw`#include <stdio.h>
+
+int main(void)
+{
+    int a, b, maximum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    maximum = (a > b) ? a : b;
+
+    printf("Maximum = %d\n", maximum);
+
+    return 0;
+}`
   }
 ];

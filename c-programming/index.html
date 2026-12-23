@@ -35,6 +35,7 @@
     h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; }
     h2 { margin: 0 0 .8rem; font-size: 1.25rem; }
     .lead { color: var(--muted); font-size: clamp(1rem, 2.3vw, 1.25rem); margin: .7rem 0 1.3rem; }
+    #overview h2 { margin: 2rem 0 0; }
     .programs {
       list-style: none;
       padding: 0;
@@ -116,9 +117,11 @@
 
   <main class="wrap">
     <section id="overview">
-      <h1 tabindex="-1">Your first 12 C programs</h1>
-      <p class="lead">From printing a message to reading input, doing calculations, and working with characters.</p>
+      <h1 tabindex="-1">C programming lessons</h1>
+      <h2>Phase 1 · Getting started</h2>
       <ol id="program-list" class="programs"></ol>
+      <h2>Phase 2 · Making decisions</h2>
+      <ol id="decision-list" class="programs" start="13"></ol>
       <noscript>Enable JavaScript to open the program pages and copy their code.</noscript>
     </section>
 

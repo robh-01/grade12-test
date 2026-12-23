@@ -34,7 +34,7 @@ for (const [index, program] of programs.entries()) {
   link.href = programLink(index);
   link.append(number, program.title);
   item.append(link);
-  get("program-list").append(item);
+  get(index < 12 ? "program-list" : "decision-list").append(item);
 }
 
 function showPage(moveFocus = false) {
